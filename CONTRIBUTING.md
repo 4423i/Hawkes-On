@@ -16,7 +16,7 @@ source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e .
 ```
 
-For a pull request, fork the repository and clone your fork instead. The editable install brings in NumPy and SciPy. There are currently no separate development extras, formatter/linter configurations, or CI workflows.
+For a pull request, fork the repository and clone your fork instead. The editable install brings in NumPy and SciPy. There are currently no separate development extras or formatter/linter configurations.
 
 The repository is deliberately small:
 
@@ -42,6 +42,23 @@ python -c "from onhawkes import OnlineHawkesEstimator; print(OnlineHawkesEstimat
 ```
 
 Expected output: `0.6`. Please also execute any documentation example you change. No coverage threshold or benchmark gate is currently configured; describe what you actually tested rather than claiming broad validation.
+
+## Reproduce the CI checks
+
+The workflow runs on Ubuntu with Python 3.12 for pull requests and pushes to
+`main`. From the repository root in a fresh virtual environment, run:
+
+```bash
+python -m pip install . build
+python -m unittest discover -s tests -v
+python tools/check_dist.py
+```
+
+The last command builds the source distribution and a wheel from it. It
+checks the source archive for `CONTRIBUTING.md`, `ROADMAP.md` and
+`docs/STATUS.md`, then installs the wheel in a separate temporary environment.
+It runs the tracker example outside the checkout so the source tree cannot
+mask a missing module. This is a packaging check, not statistical validation.
 
 ## Reporting issues
 

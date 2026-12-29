@@ -109,7 +109,7 @@ For these reasons, the quick start uses only fixed-parameter tracking. Numerical
 - No rejection of out-of-order, duplicate, nonfinite, or otherwise invalid inputs. Tied times are processed as successive jumps, without a defined simultaneous-event statistical model.
 - No historical warm start, persistence API, ingestion/reordering layer, concurrency guarantees, or production monitoring.
 - No benchmark suite or measured performance guarantees. The new regression tests cover core recurrence behavior, not complete numerical or statistical validation.
-- Runtime dependencies are not version-pinned, and no CI workflow or supported-version matrix is configured yet.
+- Runtime dependencies are not version-pinned. CI checks Python 3.12 on Ubuntu, not a full supported-version matrix.
 
 ## Development and future direction
 
